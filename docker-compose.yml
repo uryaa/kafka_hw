@@ -22,13 +22,14 @@ services:
     ports:
       - "5433:5432"
     environment:
-      POSTGRES_USER: admin
-      POSTGRES_PASSWORD: admin
-      POSTGRES_DB: test_db
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
 
   clickhouse:
     image: clickhouse/clickhouse-server:latest
-#    container_name: clickhouse
     restart: always
     ports:
       - "8124:8123"
@@ -38,8 +39,8 @@ services:
         soft: 262144
         hard: 262144
     environment:
-      CLICKHOUSE_USER: user
-      CLICKHOUSE_PASSWORD: strongpassword
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD}
       CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
     volumes:
       - clickhouse_data:/var/lib/clickhouse
@@ -47,3 +48,4 @@ services:
 volumes:
   pgdata:
   clickhouse_data:
+  
